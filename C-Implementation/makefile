@@ -10,6 +10,7 @@ all: $(TARGET)
 
 # final executable
 $(TARGET): distwc.o mapreduce.o threadpool.o
+	@mkdir -p results
 	$(CC) $(CFLAGS) -o $@ $^ $(LDFLAGS)
 
 # distwc uses the mapreduce interface
@@ -33,3 +34,4 @@ valgrind: $(TARGET)
 .PHONY: clean
 clean:
 	rm -f *.o $(TARGET)
+	rm -f results/result-*.txt results/logs.txt results/extended_logs.txt

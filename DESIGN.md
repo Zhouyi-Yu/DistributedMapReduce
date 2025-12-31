@@ -1,7 +1,10 @@
-# Distributed MapReduce Design Specification
+# Hybrid MapReduce Design Specification (Go & C)
 
 ## 📊 Overview
-This project implements a high-performance Distributed MapReduce framework, inspired by the original Google MapReduce paper but optimized for modern multi-core and distributed environments. It features both a **C (Unix-based threadpool)** implementation for extreme low-latency local processing and a **Go (Distributed Master-Worker)** implementation for scalable, network-aware task execution.
+This repository implements a **Hybrid MapReduce framework** designed to solve parallel processing challenges across two different scales. By formally separating the codebase into specialized implementations, we offer:
+
+1.  **Distributed Scale (`Go-Implementation/`)**: A network-aware, Master-Worker system optimized for distributed coordination via RPC.
+2.  **Local Scale (`C-Implementation/`)**: A high-efficiency, multi-threaded engine utilizing SJF scheduling for extreme single-node performance.
 
 ## 🏗️ Architecture
 

@@ -1,37 +1,50 @@
-# Distributed MapReduce Framework
+# Hybrid Distributed MapReduce Framework
 
-A high-performance, dual-stack implementation of the MapReduce paradigm. This project showcases two distinct approaches to parallel processing: a **high-concurrency C core** for local threadpool-based execution and a **distributed Go system** for networked master-worker scalability.
+A professional, dual-stack implementation of the MapReduce paradigm. This project showcases a **Hybrid Architecture** designed for both high-concurrency local tasks and distributed network-scale processing.
 
-## ✨ Core Features
-- **Scalable Architecture**: Distribute tasks across multiple workers via RPC.
-- **Optimized Scheduling**: Custom C threadpool implementing **Shortest Job First (SJF)** logic for maximum CPU utilization.
-- **Robust Sync**: Advanced use of POSIX threads, mutexes, and condition variables.
-- **Flexible Plugins**: Support for dynamic Map/Reduce function loading via Go plugins.
+- **Primary (Go)**: A distributed Master-Worker system using RPC for network-scale scalability.
+- **Secondary (C)**: A specialized, low-latency local engine utilizing a custom SJF (Shortest Job First) threadpool.
 
-## 📁 System Design
-For a deep dive into the architecture, sequencing, and performance tuning, see [DESIGN.md](DESIGN.md).
+## 🏗️ Repository Architecture
+This repository is organized specifically for a hybrid engineering experience:
+- **`Go-Implementation/`**: (LATEST) The distributed Go framework with Docker support.
+- **`C-Implementation/`**: The local threadpool-based implementation in C.
+- **`/results`**: Centralized store for all execution outputs and partition results.
+- **`/archive`**: Legacy versions and deprecated prototypes.
 
 ## 🚀 Getting Started
 
-### 1. Local C Implementation
-To run the high-concurrency local wordcount:
+### 1. Distributed Go Implementation (Prioritized)
+The distributed version allows multiple workers to coordinate over RPC:
 ```bash
-make clean && make
-./wordcount ./testcase/*
-```
-
-### 2. Distributed Go Implementation
-Navigate to the Go implementation:
-```bash
-cd go-mapreduce
+cd Go-Implementation
 # Start as Master
-go run main.go master input1.txt input2.txt
-# Start as Worker (in separate terminal)
+go run main.go master input1.txt
+# Start as Worker
 go run main.go worker wc-plugin.so
 ```
+*Supports Docker-based deployments via `docker-compose.yml`.*
 
-## 📊 Benchmarks
+### 2. Local C Implementation
+For specialized local high-concurrency tasks:
+```bash
+cd C-Implementation
+make clean && make
+./wordcount ../results/data/*
+```
+
+## 📜 Logs & Traceability
+Execution data and results:
+- [Sample Partition Results](results/)
+- [Historical Debug Data](results/extended_logs.txt)
+
+## � Design & Benchmarking
+For a deep dive into the hybrid architecture, SJF scheduling, and network flow, see [DESIGN.md](DESIGN.md).
+## � Benchmarks
 The system was tested against various thread counts and partition sizes. Performance data shows optimal throughput scaling up to 4-8 threads on modern multi-core systems, demonstrating effective resource management.
 
+## �📈 Project Evolution
+For a detailed history of the project's evolution from a C-based local core to its current hybrid-distributed state, see the [CHANGELOG.md](CHANGELOG.md).
+
 ## 📝 License
-This project is part of my technical portfolio. See the original [assignment notes](assignment_notes.md) for academic context.
+This project is part of my technical portfolio. See the original [assignment notes](archive/assignment_notes.md) for academic context.

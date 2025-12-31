@@ -27,7 +27,7 @@ void Reduce(char* key, unsigned int partition_idx) {
         count++;
         free(value);
     }
-    sprintf(name, "result-%d.txt", partition_idx);
+    sprintf(name, "results/result-%d.txt", partition_idx);
     FILE* fp = fopen(name, "a");
     fprintf(fp, "%s: %d\n", key, count);
     fclose(fp);
