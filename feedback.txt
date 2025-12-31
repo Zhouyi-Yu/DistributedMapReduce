@@ -1,0 +1,14 @@
+
+Marked by Name <pzijlstr@ualberta.ca>
+
+Functionality = 10/10
+Correctness = 40/40
+Runtime = 0/10
+-Excessively large runtimes
+Memory leaks = 0/10
+-10: Has memory leaks, see logs
+Makefile = 15/15
+Readme = 13/15
+-2: Logic for thread performance is a bit off, possibly got misguided by problems within your implementation. Threads should increase performance up till a point, then see a dropoff/decrease, due to Amdahl's law + thread overhead
+====
+Total = 78/100

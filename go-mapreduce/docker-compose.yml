@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  master:
+    build: .
+    command: master /app/data/sample.txt
+    volumes:
+      - ./data:/app/data
+    ports:
+      - "1234:1234"
+
+  worker-1:
+    build: .
+    command: worker /app/plugins/wc.so
+    depends_on:
+      - master
+    volumes:
+      - ./plugins:/app/plugins
+      - ./data:/app/data
+
+  worker-2:
+    build: .
+    command: worker /app/plugins/wc.so
+    depends_on:
+      - master
+    volumes:
+      - ./plugins:/app/plugins
+      - ./data:/app/data
