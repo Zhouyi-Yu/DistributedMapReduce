@@ -38,12 +38,12 @@ Execution data and results:
 - [Sample Partition Results](results/)
 - [Historical Debug Data](results/extended_logs.txt)
 
-## � Design & Benchmarking
+## Design & Benchmarking
 For a deep dive into the hybrid architecture, SJF scheduling, and network flow, see [DESIGN.md](DESIGN.md).
-## � Benchmarks
+## Benchmarks
 The system was tested against various thread counts and partition sizes. Performance data shows optimal throughput scaling up to 4-8 threads on modern multi-core systems, demonstrating effective resource management.
 
-## �📈 Project Evolution
+## 📈 Project Evolution
 For a detailed history of the project's evolution from a C-based local core to its current hybrid-distributed state, see the [CHANGELOG.md](CHANGELOG.md).
 
 ## 📝 License
